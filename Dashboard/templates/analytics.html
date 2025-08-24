@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>{{ title }}</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f0f4ff; margin:0; padding:24px; }
+    .container { max-width:950px; margin:0 auto; background:#fff; padding:22px; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,.08); }
+    h2 { text-align:center; color:#1e3a8a; margin:0 0 16px; }
+    .topbar { text-align:center; margin-bottom:16px; }
+    .btn { display:inline-block; padding:10px 14px; background:#2563eb; color:#fff; border:none; border-radius:8px; text-decoration:none; }
+    .btn:hover { background:#1d4ed8; }
+    .chart-wrap { margin-top:10px; height:420px; }
+    table { width:100%; border-collapse:collapse; margin-top:20px; }
+    th, td { padding:10px; border-bottom:1px solid #e5e7eb; text-align:left; }
+    th { background:#bfdbfe; }
+    .empty { text-align:center; color:#6b7280; padding:20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>{{ title }}</h2>
+    <div class="topbar">
+      <a class="btn" href="{% url 'home' %}">← Back to Dashboard</a>
+    </div>
+
+    <div class="chart-wrap">
+      <canvas id="productChart" aria-label="Customers per Product"></canvas>
+      <!-- Safe JSON payloads -->
+      <script id="labels-data" type="application/json">{{ labels_json|default:"[]"|safe }}</script>
+      <script id="values-data" type="application/json">{{ values_json|default:"[]"|safe }}</script>
+    </div>
+
+    {% comment %} Summary table matching the chart {% endcomment %}
+    {% if labels_json and values_json %}
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Customers (count)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in labels_json|safe|json_script:"_dummy" %}{% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+
+  <script>
+    // Parse JSON safely from the embedded scripts
+    function parseJSON(id, fallback) {
+      const el = document.getElementById(id);
+      if (!el) return fallback;
+      try {
+        const txt = el.textContent.trim();
+        return txt ? JSON.parse(txt) : fallback;
+      } catch (e) { return fallback; }
+    }
+
+    const labels = parseJSON('labels-data', []);
+    const values = parseJSON('values-data', []);
+
+    const ctx = document.getElementById('productChart');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Customers per Product',
+          data: values,
+          backgroundColor: '#2563eb'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top' },
+          title: { display: labels.length > 0, text: 'Customers per Product' }
+        },
+        scales: {
+           y: {
+             beginAtZero: true,
+             ticks: {
+                    stepSize: 100   // 👈 ADD THIS LINE
+                }
+             } }
+      }
+    });
+
+    // (Optional) Build the summary table rows via JS so we don't fight Django templating
+    (function buildTable(){
+      const container = document.querySelector('table tbody');
+      if (!container || labels.length === 0) {
+        const tbl = document.querySelector('table');
+        if (tbl) tbl.outerHTML = '<div class="empty">No data yet. Add customers with products to see analytics.</div>';
+        return;
+      }
+      let html = '';
+      for (let i = 0; i < labels.length; i++) {
+        html += `<tr><td>${labels[i] || 'Unspecified'}</td><td>${values[i] || 0}</td></tr>`;
+      }
+      container.innerHTML = html;
+    })();
+  </script>
+</body>
+</html>
+

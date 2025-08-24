@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>{{ title }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f0f4ff; margin:0; padding:24px; }
+    .form-wrapper { max-width:520px; margin:40px auto; background:#fff; padding:22px; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,.08); border-top:4px solid #3b82f6; }
+    h2 { text-align:center; margin:0 0 16px; color:#1e3a8a; }
+    .form-group { margin-bottom:14px; }
+    label { display:block; margin-bottom:6px; font-weight:bold; color:#1e40af; }
+    input, select, textarea { width:100%; padding:10px; border:1px solid #93c5fd; border-radius:8px; }
+    .btn { width:100%; background:#2563eb; color:#fff; padding:10px 14px; border:none; border-radius:8px; cursor:pointer; }
+    .btn:hover { background:#1d4ed8; }
+    .back-btn { display:inline-block; margin-top:12px; text-decoration:none; color:#2563eb; font-weight:bold; }
+    .back-btn:hover { text-decoration:underline; }
+    .error { color:red; font-size:0.9em; margin-top:4px; }
+  </style>
+</head>
+<body>
+  <div class="form-wrapper">
+    <h2>{{ title }}</h2>
+    <form method="POST">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-group">
+          <label>{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <div class="error">{{ field.errors }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn">Save</button>
+    </form>
+    <a href="{% url 'home' %}" class="back-btn">← Back to Dashboard</a>
+  </div>
+</body>
+</html>

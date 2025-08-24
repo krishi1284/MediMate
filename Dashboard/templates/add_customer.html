@@ -1,0 +1,159 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Customer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9fbfd;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 40px 0;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 700px;
+      border: 1px solid #e0e6f0;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2563eb;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #2563eb;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 16px;
+      border: 1px solid #c9d6e8;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #2563eb;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+    a {
+      display: inline-block;
+      margin-top: 12px;
+      text-decoration: none;
+      color: #2563eb;
+      font-size: 14px;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 25px;
+    }
+    table th, table td {
+      border: 1px solid #e0e6f0;
+      padding: 10px;
+      text-align: left;
+      font-size: 14px;
+    }
+    table th {
+      background-color: #f1f5fb;
+      color: #2563eb;
+    }
+    .action-btn {
+      padding: 6px 10px;
+      font-size: 13px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+    }
+    .edit-btn {
+      background-color: #2563eb;
+      color: white;
+    }
+    .edit-btn:hover {
+      background-color: #1d4ed8;
+    }
+    .delete-btn {
+      background-color: #dc2626;
+      color: white;
+      margin-left: 6px;
+    }
+    .delete-btn:hover {
+      background-color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Add Customer</h2>
+    <form method="POST">
+      {% csrf_token %}
+      <label for="cust_name">Customer Name</label>
+      <input type="text" id="cust_name" name="cust_name" required>
+
+      <label for="number">Number</label>
+      <input type="text" id="number" name="number" required>
+
+      <label for="address">Address</label>
+      <textarea id="address" name="address" rows="3" required></textarea>
+
+      <button type="submit">Save</button>
+    </form>
+    <a href="{% url 'home' %}">&larr; Back to Dashboard</a>
+
+    <!-- Customer List Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>Customer Name</th>
+          <th>Number</th>
+          <th>Address</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cust in customers %}
+        <tr>
+          <td>{{ cust.cust_name }}</td>
+          <td>{{ cust.number }}</td>
+          <td>{{ cust.address }}</td>
+          <td>
+            <a href="{% url 'edit_customer' cust.id %}">
+              <button type="button" class="action-btn edit-btn">Edit</button>
+            </a>
+            <a href="{% url 'delete_customer' cust.id %}">
+              <button type="button" class="action-btn delete-btn">Delete</button>
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" style="text-align:center;">No customers found</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

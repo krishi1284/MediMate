@@ -1,0 +1,9 @@
+.btn {
+    border: 1px solid black;
+    background: none;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+.btn:hover {
+    background: lightgray;
+}

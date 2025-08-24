@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediMate – Pending Payments</title>
+<style>
+  body{font-family:Arial, sans-serif;background:#f5f7fb;margin:0}
+  .topbar{background:#1663ff;color:#fff;padding:16px 0;text-align:center;font-weight:800;font-size:28px}
+  .wrap{max-width:1100px;margin:32px auto}
+  .card{background:#fff;padding:24px;border-radius:12px;box-shadow:0 6px 18px rgba(10,30,80,.06)}
+  h1{color:#1d4ed8;margin:0 0 14px}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+  th,td{padding:12px;border-bottom:1px solid #eef2ff;text-align:left}
+  th{background:#eef2ff}
+  .back{display:inline-block;margin-top:12px;color:#2563eb;text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="topbar">MediMate</div>
+  <div class="wrap">
+    <div class="card">
+      <h2 class="font-bold text-2xl text-blue-600 mb-4">Pending Payments</h2>
+<table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
+  <thead class="bg-blue-50">
+    <tr>
+      <th class="py-2 px-4 text-left font-semibold">Customer Name</th>
+      <th class="py-2 px-4 text-left font-semibold">Number</th>
+      <th class="py-2 px-4 text-left font-semibold">Total Pending</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for cust in pending %}
+      <tr class="border-t">
+        <td class="py-2 px-4">{{ cust.customer__cust_name }}</td>
+        <td class="py-2 px-4">{{ cust.customer__number }}</td>
+        <td class="py-2 px-4">₹{{ cust.total_due }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+   
+      <a href="{% url 'home' %}" class="back">← Back to Dashboard</a>
+    </div>
+  </div>
+</body>
+</html>

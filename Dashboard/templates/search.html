@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>{{ title }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f0f4ff; margin:0; padding:24px; }
+    .card { max-width:950px; margin:0 auto; background:#fff; padding:22px; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,.08); }
+    h2 { text-align:center; color:#1e3a8a; margin:0 0 16px; }
+    form { text-align:center; margin-bottom:16px; }
+    input[type=text] { padding:10px; width:70%; border:1px solid #93c5fd; border-radius:8px; }
+    button { padding:10px 14px; background:#2563eb; color:#fff; border:none; border-radius:8px; }
+    button:hover { background:#1d4ed8; }
+    a.btn { display:inline-block; margin-bottom:12px; text-decoration:none; background:#2563eb; color:#fff; padding:8px 12px; border-radius:8px; }
+    a.btn:hover { background:#1d4ed8; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; }
+    th, td { padding:10px; border-bottom:1px solid #e5e7eb; text-align:left; }
+    th { background:#bfdbfe; }
+    .empty { text-align:center; color:#6b7280; padding:20px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>{{ title }}</h2>
+    <div style="text-align:center;">
+      <a href="{% url 'home' %}" class="btn">← Back to Dashboard</a>
+    </div>
+    <form method="get" action="{% url 'search' %}">
+      <input type="text" name="q" placeholder="Search by name, number, address or product" value="{{ query }}">
+      <button type="submit">Search</button>
+    </form>
+
+    {% if results %}
+      <table>
+        <thead>
+          <tr>
+            <th>Customer Name</th>
+            <th>Number</th>
+            <th>Address</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in results %}
+            <tr>
+              <td>{{ c.cust_name }}</td>
+              <td>{{ c.number }}</td>
+              <td>{{ c.address }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% elif query %}
+      <div class="empty">No results found for “{{ query }}”.</div>
+    {% endif %}
+  </div>
+</body>
+</html>

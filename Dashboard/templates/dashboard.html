@@ -1,0 +1,38 @@
+{% extends 'layouts/myapp.html' %}
+
+{% block content %}
+<div class="container mt-5">
+  <h1>Welcome, {{ request.user.username }} 🎉</h1>
+
+  <div class="row mt-4">
+    <div class="col-md-4">
+      <div class="card text-white bg-primary mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Total Customers</h5>
+          <p class="card-text">{{ total_customers }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card text-white bg-success mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Total Sales</h5>
+          <p class="card-text">{{ total_sales }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card text-white bg-warning mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Pending Amount</h5>
+          <p class="card-text">{{ pending_amount }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+</div>
+{% endblock %}
